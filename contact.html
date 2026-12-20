@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon Portfolio | Contact</title>
+<style>
+:root {
+  --couleur-principale: #60a5fa;
+  --couleur-foncee: #111827;
+  --couleur-texte: #f8fafc;
+  --couleur-fond: #121827;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 Arial, sans-serif; background: var(--couleur-fond); color: var(--couleur-texte); }
+.container { width: calc(100% - 48px); max-width: 1128px; margin: 0 auto; }
+header { background: #111827; }
+.navbar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 20px; }
+.brand { color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a { color: #a7b0bf; text-decoration: none; }
+.nav-links a[aria-current="page"], .nav-links a:hover { color: white; }
+.page-content { padding-top: 88px; padding-bottom: 65px; min-height: calc(100vh - 64px); }
+h1 { margin: 0 0 20px; color: var(--couleur-principale); font-size: 40px; font-weight: 400; line-height: 1.2; }
+.description { color: #dce5f2; margin: 0 0 48px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.project-card { background: #1e2939; border: 1px solid #334155; border-radius: 12px; padding: 28px 30px; min-height: 215px; transition: background .2s, transform .2s; }
+.project-card:hover { background: #243247; transform: translateY(-3px); }
+.project-card h2 { font-size: 23px; font-weight: 400; color: var(--couleur-principale); margin: 0 0 16px; }
+.project-card p { margin: 0 0 16px; }
+.project-card .technologies { font-size: 14px; color: #93c5fd; margin: 0; }
+.hero { padding-top: 75px; padding-bottom: 52px; }
+.hero h1 { font-size: clamp(36px, 5vw, 58px); font-weight: 700; max-width: 760px; }
+.hero .description { max-width: 680px; margin-bottom: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button { display: inline-block; font: inherit; text-decoration: none; padding: 11px 20px; background: #2563eb; border: 1px solid #2563eb; color: white; border-radius: 8px; cursor: pointer; }
+.button.secondary { color: #bfdbfe; background: transparent; border-color: #475569; }
+.button:hover { filter: brightness(1.13); }
+.about { padding-bottom: 60px; }
+.about h2 { font-size: 24px; color: #60a5fa; font-weight: 400; }
+.form-card { max-width: 720px; padding: 30px; border: 1px solid #334155; background: #1e2939; border-radius: 12px; }
+label { display: block; margin-bottom: 6px; }
+input, textarea { width: 100%; padding: 12px 14px; font: inherit; border: 1px solid #475569; background: #111827; color: white; border-radius: 7px; margin-bottom: 18px; }
+textarea { resize: vertical; }
+.notice { color: #cbd5e1; font-size: 14px; }
+footer { text-align: center; color: #a7b0bf; padding: 24px; border-top: 1px solid #263244; font-size: 14px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
+@media(max-width: 680px) { .container { width: calc(100% - 36px); } .navbar { flex-wrap: wrap; justify-content: center; padding: 15px 0; gap: 8px; } .nav-links { gap: 24px; } .brand { width: 100%; text-align: center; } .page-content { padding-top: 44px; } .project-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .description { margin-bottom: 30px; } .project-card { padding: 24px; } }
+
+</style>
+</head>
+<body>
+<header><nav class="container navbar" aria-label="Navigation principale"><a class="brand" href="accueil.html">MON PORTFOLIO</a><div class="nav-links"><a href="accueil.html">Accueil</a><a href="projets.html">Projets</a><a href="contact.html" aria-current="page">Contact</a></div></nav></header>
+<main class="container page-content"><h1>Me contacter</h1><p class="description">Préparez votre message à l'aide du formulaire ci-dessous.</p><form class="form-card" id="contact-form"><label for="nom">Nom</label><input id="nom" name="nom" required placeholder="Votre nom"><label for="email">E-mail</label><input type="email" id="email" name="email" required placeholder="Votre adresse e-mail"><label for="message">Message</label><textarea id="message" name="message" rows="5" required placeholder="Votre message"></textarea><button class="button" type="submit">Télécharger le message</button><p class="notice">Ce formulaire prépare un fichier texte ; aucun message n'est envoyé automatiquement.</p><p id="statut" role="status"></p></form></main><script src="script.js"></script>
+<footer>© 2026 – Mon Portfolio Personnel</footer>
+</body>
+</html>
